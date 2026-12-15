@@ -66,9 +66,9 @@
       50% { box-shadow: 0 0 0 10px rgba(232, 162, 76, 0); }
     }
 
-    .container { max-width: 800px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+    .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-content: start; }
 
-    header { text-align: center; margin-bottom: 4rem; }
+    header { grid-column: 1 / -1; text-align: center; margin-bottom: 2rem; }
     .badge { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; }
     h1 { font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; font-weight: 500; margin-bottom: 1rem; }
     .subtitle { font-size: 1.15rem; color: var(--text-dim); max-width: 40ch; margin: 0 auto; line-height: 1.6; }
@@ -102,13 +102,58 @@
     .card-status { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: var(--text-dim); }
     .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
 
-    footer { text-align: center; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.85rem; }
+    /* Terminal styles */
+    .terminal-section { grid-column: 1 / -1; margin-top: 1rem; }
+    .terminal {
+      background: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 300px;
+      max-height: 500px;
+      display: flex;
+      flex-direction: column;
+    }
+    .terminal-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+    .terminal-dots { display: flex; gap: 0.35rem; }
+    .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .terminal-dot.close { background: #ff5f57; }
+    .terminal-dot.minimize { background: #ffbd2e; }
+    .terminal-dot.maximize { background: #28ca42; }
+    .terminal-title { flex: 1; text-align: center; }
+    .terminal-body { flex: 1; overflow-y: auto; padding: 1rem; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.6; }
+    .terminal-output { white-space: pre-wrap; word-wrap: break-word; }
+    .terminal-line { margin-bottom: 0.25rem; }
+    .terminal-prompt { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; border-top: 1px solid var(--border); background: var(--surface); }
+    .terminal-prompt-prefix { color: var(--accent); }
+    .terminal-input { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-family: var(--font-mono); font-size: 0.85rem; }
+    .terminal-input::placeholder { color: var(--text-dim); }
+    .terminal-cursor { display: inline-block; width: 8px; height: 1.2em; background: var(--accent); animation: blink 1s infinite; margin-left: 2px; vertical-align: text-bottom; }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+
+    footer { grid-column: 1 / -1; text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.85rem; }
     .links { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1rem; }
     .links a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
     .links a:hover { color: var(--accent); }
 
+    .hidden { display: none !important; }
+
+    @media (max-width: 700px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .pulse-dot, .accent-underline, .card { animation: none; transition: none; }
+      .pulse-dot, .accent-underline, .card, .terminal-cursor { animation: none; transition: none; }
     }
   </style>
 </head>
@@ -205,6 +250,27 @@
       </a>
     </div>
 
+    <section class="terminal-section" aria-label="Interactive terminal">
+      <div class="terminal" role="application" aria-label="Portfolio terminal">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <div class="terminal-dot close" title="Close"></div>
+            <div class="terminal-dot minimize" title="Minimize"></div>
+            <div class="terminal-dot maximize" title="Maximize"></div>
+          </div>
+          <span class="terminal-title">danush@portfolio:~$</span>
+        </div>
+        <div class="terminal-body" role="log" aria-live="polite" aria-atomic="false">
+          <div class="terminal-output" id="terminalOutput"></div>
+        </div>
+        <div class="terminal-prompt">
+          <span class="terminal-prompt-prefix">danush@portfolio:~$</span>
+          <input type="text" class="terminal-input" id="terminalInput" autocomplete="off" spellcheck="false" placeholder="Type 'help' for commands" aria-label="Terminal input">
+          <span class="terminal-cursor" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <div class="links">
         <a href="mailto:danushankar3@gmail.com" aria-label="Email">danushankar3@gmail.com</a>
@@ -215,5 +281,140 @@
       <p>Built with vanilla HTML/CSS/JS · Hosted on GitHub Pages · © 2026 Dhanush Shankar</p>
     </footer>
   </div>
+
+  <script>
+    const COMMANDS = {
+      help: {
+        desc: "Show available commands",
+        fn: () => Object.entries(COMMANDS).map(([k, v]) => `  ${k.padEnd(12)} ${v.desc}`).join('\n')
+      },
+      whoami: {
+        desc: "Show profile info",
+        fn: () => `Dhanush Shankar\nFinal-year CSE @ GITAM Bangalore (2026)\nAI / Security / Product Engineer\nBangalore, India`
+      },
+      projects: {
+        desc: "List portfolio sites",
+        fn: () => `  profile-showcase  Live profile hub with GitHub stats
+  portfolio-3d      Three.js + R3F interactive portfolio
+  portfolio-editorial  Swiss Grid editorial portfolio
+  project-index     87-repo catalog with categories
+  live-projects     6 interactive browser adapters`
+      },
+      skills: {
+        desc: "Show tech stack",
+        fn: () => `AI/Agents:  Claude SDK, MCP, Ollama, LangChain, RAG, Computer-use
+Security:   Prompt injection, Jailbreaks, OSINT, CVE triage, Burp, Metasploit
+Web/Systems: Python, FastAPI, TypeScript, Next.js, React, R3F, Docker, PostgreSQL`
+      },
+      contact: {
+        desc: "Show contact links",
+        fn: () => `Email:    danushankar3@gmail.com
+GitHub:   github.com/Danush-Aries
+LinkedIn: linkedin.com/in/danushankar
+Twitter:  @dhanush_shankar`
+      },
+      resume: {
+        desc: "Open resume PDF",
+        fn: () => { window.open('https://danush-aries.github.io/resume.pdf', '_blank'); return 'Opening resume...'; }
+      },
+      clear: {
+        desc: "Clear terminal",
+        fn: () => { output.innerHTML = ''; return ''; }
+      },
+      date: {
+        desc: "Show current date",
+        fn: () => new Date().toString()
+      },
+      echo: {
+        desc: "Echo arguments",
+        fn: (args) => args.join(' ')
+      },
+      neofetch: {
+        desc: "System info",
+        fn: () => `OS: Linux (GitHub Pages)
+Host: danush-aries.github.io
+Kernel: Browser Runtime
+Shell: Portfolio Terminal v1.0
+Uptime: Since 2026
+Packages: 5 portfolio sites`
+      }
+    };
+
+    const output = document.getElementById('terminalOutput');
+    const input = document.getElementById('terminalInput');
+    let history = [];
+    let historyIndex = -1;
+
+    function appendOutput(text, className = '') {
+      const div = document.createElement('div');
+      div.className = `terminal-line ${className}`;
+      div.textContent = text;
+      output.appendChild(div);
+      output.scrollTop = output.scrollHeight;
+    }
+
+    function executeCommand(cmd) {
+      const parts = cmd.trim().split(/\s+/);
+      const name = parts[0].toLowerCase();
+      const args = parts.slice(1);
+
+      if (!name) return;
+
+      appendOutput(`danush@portfolio:~$ ${cmd}`, 'terminal-echo');
+
+      if (COMMANDS[name]) {
+        const result = COMMANDS[name].fn(args);
+        if (result !== undefined && result !== '') {
+          appendOutput(result);
+        }
+      } else {
+        appendOutput(`Command not found: ${name}. Type 'help' for available commands.`, 'terminal-error');
+      }
+
+      history.push(cmd);
+      historyIndex = history.length;
+    }
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const cmd = input.value;
+        input.value = '';
+        executeCommand(cmd);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (historyIndex > 0) {
+          historyIndex--;
+          input.value = history[historyIndex];
+        }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (historyIndex < history.length - 1) {
+          historyIndex++;
+          input.value = history[historyIndex];
+        } else {
+          historyIndex = history.length;
+          input.value = '';
+        }
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        const partial = input.value.toLowerCase();
+        const matches = Object.keys(COMMANDS).filter(k => k.startsWith(partial));
+        if (matches.length === 1) {
+          input.value = matches[0] + ' ';
+        } else if (matches.length > 1) {
+          appendOutput(matches.join('  '));
+        }
+      }
+    });
+
+    // Focus input on click anywhere in terminal
+    document.querySelector('.terminal').addEventListener('click', () => input.focus());
+
+    // Initial welcome
+    appendOutput(`Welcome to danush@portfolio:~$`);
+    appendOutput(`Type 'help' for commands, 'projects' for portfolio sites, 'whoami' for profile.`);
+    appendOutput(`Tab completion, ↑/↓ history, click anywhere to focus.`);
+    appendOutput('');
+  </script>
 </body>
 </html>
