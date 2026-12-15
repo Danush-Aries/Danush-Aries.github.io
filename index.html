@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dhanush Shankar — AI & Security Engineer. Full-stack agent engineer working at the seam of AI, security, and product.">
+  <meta name="theme-color" content="#0b0b0c">
+  <title>Dhanush Shankar — Portfolio Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --ink: #050506;
+      --surface: #141416;
+      --text: #f5f1ea;
+      --text-dim: #a8a096;
+      --accent: #e8a24c;
+      --accent-2: #8a8078;
+      --border: rgba(245, 241, 234, 0.08);
+      --font-display: 'Fraunces', ui-serif, Georgia, serif;
+      --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-feature-settings: "ss01", "ss02", "tnum", "lnum";
+      min-height: 100vh;
+    }
+
+    body {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 3px 3px;
+    }
+
+    ::selection { background-color: var(--accent); color: var(--ink); }
+
+    .font-display { font-family: var(--font-display); font-feature-settings: "ss01", "ss02"; font-optical-sizing: auto; }
+    .font-mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-2); }
+
+    .accent-underline {
+      background-image: linear-gradient(var(--accent), var(--accent));
+      background-repeat: no-repeat;
+      background-size: 0% 1px;
+      background-position: 0 100%;
+      transition: background-size 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      text-decoration: none;
+      color: var(--text);
+    }
+    .accent-underline:hover { background-size: 100% 1px; color: var(--accent); }
+
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+      animation: pulseDot 2.4s ease-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(232, 162, 76, 0.6); }
+      50% { box-shadow: 0 0 0 10px rgba(232, 162, 76, 0); }
+    }
+
+    .container { max-width: 800px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+
+    header { text-align: center; margin-bottom: 4rem; }
+    .badge { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; font-weight: 500; margin-bottom: 1rem; }
+    .subtitle { font-size: 1.15rem; color: var(--text-dim); max-width: 40ch; margin: 0 auto; line-height: 1.6; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: border-color 0.3s, transform 0.2s;
+      display: flex; flex-direction: column;
+      text-decoration: none; color: inherit;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    .card-tag { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; color: var(--accent); background: rgba(232, 162, 76, 0.1); padding: 0.25rem 0.6rem; border-radius: 999px; }
+    .card-external { opacity: 0.5; transition: opacity 0.2s; }
+    .card:hover .card-external { opacity: 1; }
+
+    .card-title { font-size: 1.25rem; font-weight: 500; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+    .card-desc { color: var(--text-dim); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem; flex: 1; }
+
+    .card-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+    .tech-pill { font-size: 0.7rem; font-family: var(--font-mono); background: var(--ink); color: var(--accent); padding: 0.2rem 0.5rem; border-radius: 4px; }
+
+    .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .card-status { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: var(--text-dim); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
+
+    footer { text-align: center; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.85rem; }
+    .links { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1rem; }
+    .links a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+    .links a:hover { color: var(--accent); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-dot, .accent-underline, .card { animation: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="font-mono">Available — Summer 2026</span>
+      </div>
+      <h1 class="font-display">Dhanush Shankar</h1>
+      <p class="subtitle">Full-stack agent engineer working at the seam of AI, security, and product. I build the AI, I break the AI, I ship with the AI.</p>
+    </header>
+
+    <div class="grid" role="list">
+      <a href="https://danush-aries.github.io/profile-showcase/" class="card" role="listitem" aria-label="Profile Showcase - Live profile hub with GitHub stats">
+        <div class="card-header">
+          <span class="card-tag">Hub</span>
+          <svg class="card-external" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <h2 class="card-title font-display">Profile Showcase</h2>
+        <p class="card-desc">Live profile hub — auto-pulls GitHub stats, top repos, skills, certifications, and contact links. Vanilla HTML/JS, GitHub API driven.</p>
+        <div class="card-tech">
+          <span class="tech-pill">HTML</span><span class="tech-pill">CSS</span><span class="tech-pill">JS</span><span class="tech-pill">GitHub API</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-status"><span class="status-dot" aria-hidden="true"></span>Live</span>
+          <span class="font-mono">→</span>
+        </div>
+      </a>
+
+      <a href="https://danush-aries.github.io/portfolio-3d/" class="card" role="listitem" aria-label="Portfolio 3D - Three.js interactive portfolio">
+        <div class="card-header">
+          <span class="card-tag">3D</span>
+          <svg class="card-external" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <h2 class="card-title font-display">Portfolio 3D</h2>
+        <p class="card-desc">Three.js + React Three Fiber interactive portfolio — WebGL attack-surface visualization with orbiting project nodes, orbital mechanics, and immersive navigation.</p>
+        <div class="card-tech">
+          <span class="tech-pill">Next.js 15</span><span class="tech-pill">React</span><span class="tech-pill">Three.js</span><span class="tech-pill">R3F</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-status"><span class="status-dot" aria-hidden="true"></span>Live</span>
+          <span class="font-mono">→</span>
+        </div>
+      </a>
+
+      <a href="https://danush-aries.github.io/portfolio-editorial/" class="card" role="listitem" aria-label="Portfolio Editorial - Swiss Grid typography portfolio">
+        <div class="card-header">
+          <span class="card-tag">Editorial</span>
+          <svg class="card-external" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <h2 class="card-title font-display">Portfolio Editorial</h2>
+        <p class="card-desc">Swiss Grid editorial portfolio — minimal, typography-driven with Fraunces/Inter, animated underlines, prose-optimized reading experience, and command palette.</p>
+        <div class="card-tech">
+          <span class="tech-pill">Next.js 16</span><span class="tech-pill">React 19</span><span class="tech-pill">Tailwind v4</span><span class="tech-pill">MDX</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-status"><span class="status-dot" aria-hidden="true"></span>Live</span>
+          <span class="font-mono">→</span>
+        </div>
+      </a>
+
+      <a href="https://danush-aries.github.io/project-index/" class="card" role="listitem" aria-label="Project Index - All 87 repositories cataloged">
+        <div class="card-header">
+          <span class="card-tag">Index</span>
+          <svg class="card-external" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <h2 class="card-title font-display">Project Index</h2>
+        <p class="card-desc">Complete catalog of 87 repositories — categorized by domain (AI Systems, Security, Agents, Frontend, Infra, Data, Education, Research) with status badges and live links.</p>
+        <div class="card-tech">
+          <span class="tech-pill">HTML</span><span class="tech-pill">CSS</span><span class="tech-pill">JS</span><span class="tech-pill">GitHub API</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-status"><span class="status-dot" aria-hidden="true"></span>Live</span>
+          <span class="font-mono">→</span>
+        </div>
+      </a>
+
+      <a href="https://danush-aries.github.io/live-projects/" class="card" role="listitem" aria-label="Live Projects - Interactive browser adapters for 6 projects">
+        <div class="card-header">
+          <span class="card-tag">Workbench</span>
+          <svg class="card-external" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <h2 class="card-title font-display">Live Projects</h2>
+        <p class="card-desc">Interactive browser adapters for 6 core projects — Lexical Drift Lab, Support Retrieval, CSV Workbench, Prompt Regression, Token Calculator. No external calls, fully client-side.</p>
+        <div class="card-tech">
+          <span class="tech-pill">HTML</span><span class="tech-pill">CSS</span><span class="tech-pill">JS</span><span class="tech-pill">Vanilla</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-status"><span class="status-dot" aria-hidden="true"></span>Live</span>
+          <span class="font-mono">→</span>
+        </div>
+      </a>
+    </div>
+
+    <footer>
+      <div class="links">
+        <a href="mailto:danushankar3@gmail.com" aria-label="Email">danushankar3@gmail.com</a>
+        <a href="https://github.com/Danush-Aries" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+        <a href="https://linkedin.com/in/danushankar" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+        <a href="https://twitter.com/dhanush_shankar" target="_blank" rel="noopener" aria-label="Twitter">Twitter</a>
+      </div>
+      <p>Built with vanilla HTML/CSS/JS · Hosted on GitHub Pages · © 2026 Dhanush Shankar</p>
+    </footer>
+  </div>
+</body>
+</html>
